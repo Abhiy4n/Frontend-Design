@@ -1,6 +1,6 @@
 # Paruhang navigation and logo study
 
-A React design preview of a navigation bar based on the structure of [New Sunflower Nursery](https://newsunflowernursery.com.np/). It keeps the rounded translucent desktop bar, centered links, bright green action, and full-screen mobile menu. The bar intentionally has no logo. The page also displays a new playful Paruhang wordmark and the earlier heritage seal.
+A React design preview of a navigation bar based on the structure of [New Sunflower Nursery](https://newsunflowernursery.com.np/). It keeps the rounded translucent bar, centered desktop links, bright green action, and expanding mobile menu. The playful Paruhang wordmark appears on the left at every screen size. The page also displays the earlier heritage seal.
 
 ## Run
 
@@ -15,4 +15,4 @@ This is a design preview, not a connected nursery website. The links point to se
 
 ## Interaction details
 
-The desktop navigation and hero buttons use restrained hover and press feedback. On smaller screens, the Paruhang wordmark appears in the header and the pill expands into the navigation menu. Escape, keyboard focus wrapping, and backdrop clicks close the menu. Background content is inert while the menu is active. Motion is disabled when the visitor prefers reduced motion.
+The desktop navigation and hero buttons use restrained hover and press feedback. On smaller screens, the pill expands into the navigation menu. Escape, keyboard focus wrapping, and backdrop clicks close the menu. Background content is inert while the menu is active. Motion is disabled when the visitor prefers reduced motion.

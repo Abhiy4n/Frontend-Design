@@ -112,8 +112,7 @@ function Header() {
     <>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-is-open' : ''}`}>
         <nav className="nav-pill" aria-label="Main navigation">
-          <span className="nav-spacer" aria-hidden="true" />
-          <a className="mobile-brand" href="#top" aria-label="Paruhang Nursery home" onClick={navigateFromMenu}>
+          <a className="nav-brand" href="#top" aria-label="Paruhang Nursery home" onClick={navigateFromMenu}>
             <img src={playfulWordmark} alt="" />
           </a>
           <ul className="nav-links">
