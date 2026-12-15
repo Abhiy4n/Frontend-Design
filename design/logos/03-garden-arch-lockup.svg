@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="385" viewBox="0 0 560 385" role="img" aria-label="Paruhang garden arch nursery logo">
+<title>Paruhang garden arch nursery logo</title>
+
+<g transform="translate(170 10)">
+<path d="M24 192 V94 C24 45 63 16 110 16 C157 16 196 45 196 94 V192Z" fill="#F7F4E9" stroke="#174B37" stroke-width="5"/>
+<path d="M45 191 C65 178 85 174 110 174 C135 174 156 179 176 191" fill="none" stroke="#B9D5A6" stroke-width="5"/>
+<path d="M110 175 V73" fill="none" stroke="#174B37" stroke-width="6" stroke-linecap="round"/>
+<path d="M110 142 C86 140 72 125 68 106 C92 104 108 117 110 142Z" fill="#4D8754"/>
+<path d="M110 119 C112 94 127 79 150 74 C151 99 135 116 110 119Z" fill="#4D8754"/>
+<path d="M111 90 C98 76 99 58 111 45 C124 59 123 76 111 90Z" fill="#B9D5A6"/>
+<path d="M76 174 H144 L137 199 H83Z" fill="#C48F68" stroke="#174B37" stroke-width="4" stroke-linejoin="round"/>
+<path d="M73 174 H147" stroke="#174B37" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="280" y="285" text-anchor="middle" fill="#174B37" font-family="Z003, 'URW Chancery L', cursive" font-size="75" font-style="italic">Paruhang</text>
+<text x="280" y="330" text-anchor="middle" fill="#4D8754" font-family="'Noto Sans Devanagari', sans-serif" font-size="21" letter-spacing="1.1">पारुहाङ नर्सरी</text>
+
+</svg>

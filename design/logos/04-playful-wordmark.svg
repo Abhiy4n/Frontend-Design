@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="190" viewBox="0 0 590 190" role="img" aria-label="Paruhang Nursery playful script wordmark">
+  <title>Paruhang Nursery playful wordmark</title>
+  <text x="15" y="126" fill="#D59D27" font-family="Z003, 'URW Chancery L', cursive" font-size="112" font-style="italic">Paru</text>
+  <text x="221" y="126" fill="#27724C" font-family="Z003, 'URW Chancery L', cursive" font-size="112" font-style="italic">hang</text>
+  <path d="M21 137 C125 150 235 149 325 138" fill="none" stroke="#E8BC4B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M395 138 C448 146 491 138 522 123" fill="none" stroke="#70A76D" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(454 17)">
+    <path d="M36 80 V36" fill="none" stroke="#27724C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M36 59 C22 58 13 50 12 38 C25 37 35 45 36 59Z" fill="#6EAD64"/>
+    <path d="M36 47 C39 30 49 22 64 21 C64 36 55 45 36 47Z" fill="#3F8C55"/>
+    <path d="M36 36 C29 28 29 17 36 9 C44 18 44 28 36 36Z" fill="#AFD18C"/>
+    <path d="M22 78 H50 L46 96 H26Z" fill="#E7AE71" stroke="#27724C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M20 78 H52" stroke="#27724C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="364" y="169" fill="#27724C" font-family="'Noto Sans', sans-serif" font-size="15" font-weight="600" letter-spacing="7">NURSERY</text>
+</svg>

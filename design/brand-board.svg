@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-label="Paruhang nursery logo and icon concept board">
+  <title>Paruhang nursery brand concepts</title>
+  <rect width="1800" height="1120" fill="#F7F4E9"/>
+  <text x="72" y="83" fill="#174B37" font-family="Noto Sans, sans-serif" font-size="43" font-weight="600">Paruhang · logo directions</text>
+  <text x="73" y="114" fill="#4D8754" font-family="Noto Sans, sans-serif" font-size="18">A familiar potted plant, redrawn for a calm green and cream identity</text>
+
+  <g fill="#FFFEF9" stroke="#E1E9D7" stroke-width="2">
+    <rect x="64" y="145" width="536" height="475" rx="24"/>
+    <rect x="632" y="145" width="536" height="475" rx="24"/>
+    <rect x="1200" y="145" width="536" height="475" rx="24"/>
+  </g>
+  <g font-family="Noto Sans, sans-serif" font-size="22" font-weight="600" fill="#174B37">
+    <text x="94" y="187">01  Heritage seal</text>
+    <text x="662" y="187">02  Growth</text>
+    <text x="1230" y="187">03  Garden arch</text>
+  </g>
+  <image href="previews/01-heritage-lockup.png" x="93" y="206" width="478" height="331" preserveAspectRatio="xMidYMid meet"/>
+  <image href="previews/02-growth-lockup.png" x="661" y="206" width="478" height="331" preserveAspectRatio="xMidYMid meet"/>
+  <image href="previews/03-garden-arch-lockup.png" x="1229" y="206" width="478" height="331" preserveAspectRatio="xMidYMid meet"/>
+  <g font-family="Noto Sans, sans-serif" font-size="17" fill="#5E715F">
+    <text x="94" y="581">Closest to the registered stamp</text>
+    <text x="662" y="581">Open and clear in a website header</text>
+    <text x="1230" y="581">Soft and suited to labels</text>
+  </g>
+
+  <text x="72" y="688" fill="#174B37" font-family="Noto Sans, sans-serif" font-size="30" font-weight="600">Matching service icons</text>
+  <g fill="#FFFEF9" stroke="#E1E9D7" stroke-width="2">
+    <rect x="65" y="722" width="190" height="180" rx="18"/><rect x="277" y="722" width="190" height="180" rx="18"/>
+    <rect x="489" y="722" width="190" height="180" rx="18"/><rect x="701" y="722" width="190" height="180" rx="18"/>
+    <rect x="913" y="722" width="190" height="180" rx="18"/><rect x="1125" y="722" width="190" height="180" rx="18"/>
+    <rect x="1337" y="722" width="190" height="180" rx="18"/><rect x="1549" y="722" width="190" height="180" rx="18"/>
+  </g>
+  <g>
+    <image href="previews/indoor-plant.png" x="119" y="749" width="82" height="82"/>
+    <image href="previews/seasonal-flower.png" x="331" y="749" width="82" height="82"/>
+    <image href="previews/plant-accessories.png" x="543" y="749" width="82" height="82"/>
+    <image href="previews/landscape.png" x="755" y="749" width="82" height="82"/>
+    <image href="previews/watering.png" x="967" y="749" width="82" height="82"/>
+    <image href="previews/delivery.png" x="1179" y="749" width="82" height="82"/>
+    <image href="previews/seedling.png" x="1391" y="749" width="82" height="82"/>
+    <image href="previews/planters.png" x="1603" y="749" width="82" height="82"/>
+  </g>
+  <g text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="15" fill="#174B37">
+    <text x="160" y="869">Indoor plants</text><text x="372" y="869">Seasonal</text>
+    <text x="584" y="869">Accessories</text><text x="796" y="869">Landscape</text>
+    <text x="1008" y="869">Watering</text><text x="1220" y="869">Delivery</text>
+    <text x="1432" y="869">Seedlings</text><text x="1644" y="869">Planters</text>
+  </g>
+
+  <text x="72" y="974" fill="#174B37" font-family="Noto Sans, sans-serif" font-size="25" font-weight="600">Palette</text>
+  <g font-family="Noto Sans, sans-serif" font-size="16" fill="#174B37">
+    <circle cx="105" cy="1034" r="23" fill="#174B37"/><text x="145" y="1041">Forest</text>
+    <circle cx="320" cy="1034" r="23" fill="#4D8754"/><text x="360" y="1041">Leaf</text>
+    <circle cx="496" cy="1034" r="23" fill="#B9D5A6"/><text x="536" y="1041">Sage</text>
+    <circle cx="688" cy="1034" r="23" fill="#F7F4E9" stroke="#D8DFC9"/><text x="728" y="1041">Cream</text>
+    <circle cx="906" cy="1034" r="23" fill="#C48F68"/><text x="946" y="1041">Earth accent</text>
+  </g>
+</svg>

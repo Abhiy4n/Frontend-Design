@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Paruhang heritage potted plant mark">
+<title>Paruhang heritage potted plant mark</title>
+
+<circle cx="120" cy="120" r="113" fill="#F7F4E9" stroke="#174B37" stroke-width="5"/>
+<circle cx="120" cy="120" r="98" fill="none" stroke="#B9D5A6" stroke-width="2"/>
+<circle cx="120" cy="120" r="84" fill="none" stroke="#174B37" stroke-width="2.5"/>
+<circle cx="27" cy="120" r="4" fill="#C48F68"/><circle cx="213" cy="120" r="4" fill="#C48F68"/>
+<g transform="translate(35 40) scale(.71)">
+<path d="M120 157 C120 119 120 91 121 63" fill="none" stroke="#174B37" stroke-width="7" stroke-linecap="round"/>
+<path d="M120 116 C98 108 88 92 86 76" fill="none" stroke="#174B37" stroke-width="6" stroke-linecap="round"/>
+<path d="M120 99 C143 90 154 74 157 57" fill="none" stroke="#174B37" stroke-width="6" stroke-linecap="round"/>
+<path d="M120 84 C107 66 107 48 121 32 C136 48 135 67 120 84Z" fill="#4D8754"/>
+<path d="M107 105 C83 104 68 91 64 66 C89 65 106 79 107 105Z" fill="#4D8754"/>
+<path d="M135 88 C135 61 149 45 174 40 C176 65 163 84 135 88Z" fill="#B9D5A6"/>
+<path d="M90 134 C70 134 56 124 50 106 C72 101 88 112 90 134Z" fill="#B9D5A6"/>
+<path d="M143 124 C146 102 161 90 182 92 C183 113 167 126 143 124Z" fill="#4D8754"/>
+<path d="M78 149 H162 L152 201 Q120 208 88 201Z" fill="#F7F4E9" stroke="#174B37" stroke-width="6" stroke-linejoin="round"/>
+<path d="M76 148 H164" stroke="#174B37" stroke-width="9" stroke-linecap="round"/>
+<path d="M99 162 C108 165 114 165 120 163 M137 181 L142 178" stroke="#C48F68" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g>
+
+</svg>
