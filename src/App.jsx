@@ -1,177 +1,83 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import playfulWordmark from '../design/logos/04-playful-wordmark.svg';
-import heritageSeal from '../design/logos/01-heritage-mark.svg';
 
-const links = [
-  { label: 'Our Story', href: '#story' },
-  { label: 'Our Plants', href: '#plants' },
-  { label: 'Care Guides', href: '#care' },
-  { label: 'Visit Us', href: '#visit' },
+const plants = [
+  { id: 'monstera', name: 'Monstera Deliciosa', type: 'Indoor plant', price: 1450, image: '/images/monstera.webp', badge: 'Best seller', light: 'Bright, indirect', water: 'Every 1–2 weeks', description: 'A bold, easygoing statement plant with sculptural split leaves.' },
+  { id: 'peace-lily', name: 'Peace Lily', type: 'Flowering plant', price: 1500, image: '/images/peace-lily.webp', badge: 'Easy care', light: 'Medium, indirect', water: 'About once a week', description: 'Glossy green leaves and quiet white blooms for a softer corner.' },
+  { id: 'jade', name: 'Jade Lucky Plant', type: 'Succulent', price: 850, image: '/images/jade.webp', badge: 'Low maintenance', light: 'Bright light', water: 'Every 2–3 weeks', description: 'A little symbol of good fortune with beautiful, rounded leaves.' },
 ];
+const price = n => 'Rs ' + n.toLocaleString('en-US');
+const href = (page, id) => page === 'home' ? '/' : page === 'product' ? '/product/' + id : '/' + page;
+const routeFromUrl = () => { const [page, id] = location.pathname.split('/').filter(Boolean); return { page: ['shop', 'contact', 'product'].includes(page) ? page : 'home', id }; };
 
-function ArrowUpRight({ size = 18 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 7h10v10M7 17 17 7" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M13.8 16.5a1 1 0 0 0 1.2-.3l.4-.4A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.5.4a1 1 0 0 0-.3 1.2 14 14 0 0 0 6.4 6.3Z" />
-    </svg>
-  );
-}
-
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuActive, setMenuActive] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const menuToggleRef = useRef(null);
-  const menuPanelRef = useRef(null);
-
-  const toggleMenu = () => {
-    if (menuOpen) {
-      setMenuOpen(false);
-    } else {
-      setMenuActive(true);
-      setMenuOpen(true);
-    }
+function Icon({ name, size = 20 }) {
+  const shapes = {
+    arrow: <path d="M4 12h15m-6-6 6 6-6 6" />, north: <path d="M6 18 18 6M8 6h10v10" />,
+    heart: <path d="M20.8 8.6c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z" />,
+    bag: <><path d="M4.5 8h15l-1.1 12h-12L4.5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></>,
+    plus: <path d="M12 5v14M5 12h14" />, minus: <path d="M5 12h14" />,
+    menu: <path d="M4 8h16M4 16h16" />, close: <path d="M5 5l14 14M19 5 5 19" />,
+    phone: <path d="M7 3H4a2 2 0 0 0-2 2c0 9.4 7.6 17 17 17a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-2.6a2 2 0 0 0-1.5.7l-1.2 1.4a15 15 0 0 1-6.8-6.8l1.4-1.2A2 2 0 0 0 9 7.6V5a2 2 0 0 0-2-2Z" />,
+    sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+    drop: <path d="M12 3c-3 4.7-6 8-6 11a6 6 0 0 0 12 0c0-3-3-6.3-6-11Z" />,
   };
-  const navigateFromMenu = () => {
-    setMenuOpen(false);
-    setMenuActive(false);
-  };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1081px)');
-    const onDesktop = () => {
-      if (desktop.matches) {
-        setMenuOpen(false);
-        setMenuActive(false);
-      }
-    };
-    desktop.addEventListener('change', onDesktop);
-    return () => desktop.removeEventListener('change', onDesktop);
-  }, []);
-
-  useEffect(() => {
-    if (menuOpen || !menuActive) return;
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
-    const timeout = window.setTimeout(() => setMenuActive(false), delay);
-    return () => window.clearTimeout(timeout);
-  }, [menuOpen, menuActive]);
-
-  useEffect(() => {
-    const main = document.querySelector('main');
-    document.body.classList.toggle('menu-open', menuActive);
-    if (main) main.inert = menuActive;
-    return () => {
-      document.body.classList.remove('menu-open');
-      if (main) main.inert = false;
-    };
-  }, [menuActive]);
-
-  useEffect(() => {
-    if (menuOpen) menuToggleRef.current?.focus();
-
-    const onKeyDown = (event) => {
-      if (!menuOpen) return;
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        menuToggleRef.current?.focus();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-
-      const focusable = [menuToggleRef.current, ...menuPanelRef.current.querySelectorAll('a[href]')];
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
-
-  return (
-    <>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-is-open' : ''}`}>
-        <nav className="nav-pill" aria-label="Main navigation">
-          <a className="nav-brand" href="#top" aria-label="Paruhang Nursery home" onClick={navigateFromMenu}>
-            <img src={playfulWordmark} alt="" />
-          </a>
-          <ul className="nav-links">
-            {links.map((link) => (
-              <li key={link.href}><a href={link.href}>{link.label}</a></li>
-            ))}
-          </ul>
-          <div className="nav-actions">
-            <a className="nav-contact" href="#visit"><PhoneIcon /><span>Get in touch</span></a>
-            <a className="nav-cta" href="#plants"><span>Explore plants</span><span className="nav-cta-icon"><ArrowUpRight /></span></a>
-            <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={toggleMenu} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-menu">
-              <span /><span /><span />
-            </button>
-          </div>
-          <div ref={menuPanelRef} className="mobile-panel" id="mobile-menu" role="dialog" aria-modal={menuOpen ? 'true' : undefined} aria-label="Menu" aria-hidden={!menuOpen} inert={!menuOpen}>
-            <div className="mobile-panel-inner">
-              <ul className="menu-links">
-                <li style={{ '--item-index': 0 }}><a href="#top" onClick={navigateFromMenu}>Home</a></li>
-                {links.map((link, index) => <li key={link.href} style={{ '--item-index': index + 1 }}><a href={link.href} onClick={navigateFromMenu}>{link.label}</a></li>)}
-              </ul>
-              <div className="menu-bottom">
-                <a href="#visit" className="menu-contact" onClick={navigateFromMenu}><span className="menu-phone-icon"><PhoneIcon /></span>Get in touch</a>
-                <a href="#plants" className="menu-bottom-cta" onClick={navigateFromMenu}>Explore plants <ArrowUpRight /></a>
-              </div>
-            </div>
-          </div>
-        </nav>
-      </header>
-      <div className={`menu-backdrop${menuActive ? ' is-present' : ''}${menuOpen ? ' is-visible' : ''}`} aria-hidden="true" onClick={() => setMenuOpen(false)} />
-    </>
-  );
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[name]}</svg>;
 }
-
-function App() {
-  return (
-    <div id="top">
-      <Header />
-      <main>
-        <section className="hero" id="story">
-          <p className="eyebrow">PARUHANG NURSERY · DESIGN STUDY</p>
-          <h1>Growing something<br /><em>beautiful together.</em></h1>
-          <p className="hero-copy">Healthy plants, thoughtful gardens, and a little more green for everyday spaces. A fresh visual direction for Paruhang Nursery.</p>
-          <div className="hero-actions"><a className="hero-button" href="#plants">See the logo direction <span><ArrowUpRight /></span></a><a className="text-link" href="#care">View the details</a></div>
-          <div className="hero-leaf hero-leaf-one" aria-hidden="true" /><div className="hero-leaf hero-leaf-two" aria-hidden="true" />
-        </section>
-
-        <section className="study-section" id="plants">
-          <div className="section-heading"><p className="eyebrow">01 / LOGO EXPLORATION</p><h2>Two ways to grow.</h2><p>The first concept keeps the registration era seal. The new wordmark brings movement, warmth, and a small plant illustration into the lettering.</p></div>
-          <div className="logo-grid">
-            <article className="logo-card playful-card"><span className="card-number">A / Playful wordmark</span><img src={playfulWordmark} alt="Paruhang Nursery playful script wordmark" /><p>Warm yellow script, leaf green lettering, and a small potted sprout.</p></article>
-            <article className="logo-card seal-card"><span className="card-number">B / Heritage seal</span><img src={heritageSeal} alt="Paruhang Nursery circular potted plant seal" /><p>A familiar circular mark for stamps, packaging, and profile images.</p></article>
-          </div>
-        </section>
-
-        <section className="detail-strip" id="care"><div><span className="detail-dot" /> <strong>Rounded pill navigation</strong><p>Translucent cream, soft border, and a bright green action.</p></div><div><span className="detail-dot" /> <strong>Responsive menu</strong><p>A full-screen dark menu follows the reference on smaller screens.</p></div><div><span className="detail-dot" /> <strong>Ready for content</strong><p>Links and contact details can be connected when the site pages are ready.</p></div></section>
-        <section className="visit-section" id="visit"><p className="eyebrow">PARUHANG NURSERY</p><h2>Rooted in nature.<br /><em>Made to feel alive.</em></h2></section>
-      </main>
-    </div>
-  );
+function Link({ page, id, anchor, navigate, children, ...props }) {
+  return <a href={href(page, id) + (anchor ? '#' + anchor : '')} onClick={e => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); navigate(page, id, anchor); } }} {...props}>{children}</a>;
 }
-
-export default App;
+function Header({ page, navigate, count, openBag }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [page]);
+  useEffect(() => { if (!open) return; const onKey = e => { if (e.key === 'Escape') setOpen(false); }; document.addEventListener('keydown', onKey); return () => document.removeEventListener('keydown', onKey); }, [open]);
+  const go = (target, id, anchor) => { setOpen(false); navigate(target, id, anchor); };
+  return <><header className={`site-header${page === 'home' ? ' on-home' : ''}${open ? ' menu-is-open' : ''}`}><nav className="nav-pill" aria-label="Main navigation">
+    <Link page="home" navigate={go} className="nav-brand" aria-label="Paruhang Nursery home"><img src={playfulWordmark} alt="Paruhang Nursery" /></Link>
+    <div className="nav-links"><Link page="home" anchor="story" navigate={go}>Our Story</Link><Link page="shop" navigate={go} className={['shop', 'product'].includes(page) ? 'active' : ''}>Our Plants</Link><Link page="product" id="monstera" anchor="care" navigate={go}>Care Guides</Link><Link page="contact" navigate={go} className={page === 'contact' ? 'active' : ''}>Visit Us</Link></div>
+    <div className="nav-actions"><Link page="contact" navigate={go} className="nav-contact"><Icon name="phone" size={17} /> Get in touch</Link><button className="bag-button" type="button" onClick={openBag} aria-label={`Open bag, ${count} items`}><Icon name="bag" /><span className="cart-count">{count}</span></button><Link page="shop" navigate={go} className="nav-cta"><span>Explore plants</span><span className="nav-cta-icon"><Icon name="north" size={18} /></span></Link><button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button></div>
+    <div className="mobile-panel" aria-hidden={!open} inert={!open}><Link page="home" navigate={go}>Home</Link><Link page="home" anchor="story" navigate={go}>Our Story</Link><Link page="shop" navigate={go}>Our Plants</Link><Link page="product" id="monstera" anchor="care" navigate={go}>Care Guides</Link><Link page="contact" navigate={go}>Visit Us</Link><Link page="shop" navigate={go} className="mobile-panel-cta">Explore plants <Icon name="north" size={19} /></Link></div>
+  </nav></header>{open && <button className="menu-backdrop" type="button" onClick={() => setOpen(false)} aria-label="Close menu" />}</>;
+}
+function Card({ plant, navigate, wished, toggleWish, add }) {
+  return <article className="product-card"><div className="product-image-wrap"><Link className="product-photo" page="product" id={plant.id} navigate={navigate} aria-label={`View ${plant.name}`}><img src={plant.image} alt={`${plant.name} in a ceramic pot`} loading="lazy" /></Link><span className="product-badge">{plant.badge}</span><div className="quick-actions"><button className={wished ? 'quick-action wished' : 'quick-action'} type="button" onClick={() => toggleWish(plant.id)} aria-label={wished ? `Remove ${plant.name} from wishlist` : `Save ${plant.name} to wishlist`} title="Save"><Icon name="heart" /></button><button className="quick-action" type="button" onClick={() => add(plant, 1)} aria-label={`Add ${plant.name} to bag`} title="Add to bag"><Icon name="bag" /></button><Link className="quick-action" page="product" id={plant.id} navigate={navigate} aria-label={`View ${plant.name} details`} title="View details"><Icon name="arrow" /></Link></div></div><div className="product-meta"><div><p>{plant.type}</p><Link page="product" id={plant.id} navigate={navigate}><h3>{plant.name}</h3></Link></div><span>{price(plant.price)}</span></div></article>;
+}
+function Grid({ list = plants, navigate, wishlist, toggleWish, add }) { return <div className="product-grid">{list.map(plant => <Card key={plant.id} plant={plant} navigate={navigate} wished={wishlist.includes(plant.id)} toggleWish={toggleWish} add={add} />)}</div>; }
+function Home({ navigate, wishlist, toggleWish, add }) {
+  return <><section className="legacy-hero"><p className="eyebrow">PARUHANG NURSERY · GROWN WITH CARE</p><h1>Growing something<br /><em>beautiful together.</em></h1><p className="legacy-hero-copy">Healthy plants, thoughtful gardens, and a little more green for everyday spaces. Find something green for your space.</p><div className="legacy-hero-actions"><Link page="shop" navigate={navigate} className="legacy-hero-button">Explore plants <span><Icon name="north" size={18} /></span></Link><Link page="home" anchor="story" navigate={navigate} className="legacy-text-link">Our story</Link></div><div className="legacy-leaf legacy-leaf-one" aria-hidden="true" /><div className="legacy-leaf legacy-leaf-two" aria-hidden="true" /></section>
+  <section className="promise-bar"><div><span>01</span><strong>Thoughtfully grown</strong></div><div><span>02</span><strong>Made for your space</strong></div><div><span>03</span><strong>Here to help you grow</strong></div></section>
+  <section className="section shop-preview"><div className="section-top"><div><p className="eyebrow">THE GOOD GREEN STUFF</p><h2>Meet your new<br /><em>leafy friends.</em></h2></div><div className="section-aside"><p>From first plants to forever favorites, there’s something lovely for every corner.</p><Link page="shop" navigate={navigate} className="under-link">Shop all plants <Icon name="arrow" size={17} /></Link></div></div><Grid navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} /></section>
+  <section className="editorial" id="story"><div className="editorial-art"><img src="/images/peace-lily.webp" alt="Peace lily in a warm terracotta pot" loading="lazy" /><span>GROW AT YOUR OWN PACE</span></div><div className="editorial-copy"><p className="eyebrow">A LITTLE NOTE FROM US</p><h2>Good things<br />take <em>root.</em></h2><p>We believe a plant can change the feeling of a room. Bring one home, give it some light, and enjoy watching your space come alive.</p><Link page="contact" navigate={navigate} className="button button-outline">Ask us anything <Icon name="north" size={18} /></Link></div></section></>;
+}
+function Shop({ navigate, wishlist, toggleWish, add }) {
+  const [filter, setFilter] = useState('All plants');
+  const list = filter === 'All plants' ? plants : plants.filter(p => p.type === filter);
+  return <div className="page shop-page"><div className="page-intro"><p className="eyebrow">THE PLANT SHOP / KATHMANDU</p><h1>Find your <em>green.</em></h1><p>Easy to love, lovely to live with. Browse plants picked for real homes and real life.</p></div><div className="shop-toolbar"><div className="filter-list" aria-label="Filter plants">{['All plants', 'Indoor plant', 'Flowering plant', 'Succulent'].map(f => <button key={f} type="button" className={filter === f ? 'filter active' : 'filter'} onClick={() => setFilter(f)}>{f}</button>)}</div><span>{list.length} plants</span></div><Grid list={list} navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} /><div className="shop-note"><span>✦</span> Need help choosing? <Link page="contact" navigate={navigate}>Ask us <Icon name="arrow" size={16} /></Link></div></div>;
+}
+function Product({ plant, navigate, wishlist, toggleWish, add }) {
+  const [qty, setQty] = useState(1), [careOpen, setCareOpen] = useState(true);
+  useEffect(() => setQty(1), [plant.id]);
+  return <><div className="page product-page"><div className="breadcrumbs"><Link page="home" navigate={navigate}>Home</Link><span>/</span><Link page="shop" navigate={navigate}>Shop plants</Link><span>/</span>{plant.name}</div><div className="detail-layout"><div className="detail-gallery"><div className="detail-photo"><img src={plant.image} alt={`${plant.name} in a ceramic pot`} /><span className="product-badge">{plant.badge}</span></div><div className="detail-thumbs"><img src={plant.image} alt="" /><span>Every plant is a little different.<br />That’s part of the charm. ✦</span></div></div><div className="detail-info"><p className="eyebrow">{plant.type.toUpperCase()} / PARUHANG NURSERY</p><h1>{plant.name}</h1><div className="detail-price">{price(plant.price)}</div><p className="detail-description">{plant.description} A lovely way to bring more life into your everyday.</p><div className="care-facts"><div><Icon name="sun" /><span><small>LIGHT</small>{plant.light}</span></div><div><Icon name="drop" /><span><small>WATER</small>{plant.water}</span></div></div><div className="purchase-row"><div className="quantity"><button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity"><Icon name="minus" size={17} /></button><span>{qty}</span><button type="button" onClick={() => setQty(qty + 1)} aria-label="Increase quantity"><Icon name="plus" size={17} /></button></div><button className="button button-dark add-button" type="button" onClick={() => add(plant, qty)}>Add to bag <Icon name="bag" size={18} /></button><button className={wishlist.includes(plant.id) ? 'detail-heart wished' : 'detail-heart'} type="button" onClick={() => toggleWish(plant.id)} aria-label="Toggle wishlist"><Icon name="heart" /></button></div><p className="detail-hint">Carefully packed · Local delivery around Kathmandu</p><div className="accordion" id="care"><button type="button" onClick={() => setCareOpen(!careOpen)} aria-expanded={careOpen}>A little care guide <Icon name={careOpen ? 'minus' : 'plus'} size={18} /></button>{careOpen && <p>Place in {plant.light.toLowerCase()} and water {plant.water.toLowerCase()}. Check the soil before watering, and give the leaves a gentle wipe now and then.</p>}</div></div></div></div><section className="section related"><div className="section-top"><div><p className="eyebrow">KEEP EXPLORING</p><h2>More to <em>love.</em></h2></div><Link page="shop" navigate={navigate} className="under-link">View all plants <Icon name="arrow" size={17} /></Link></div><Grid list={plants.filter(p => p.id !== plant.id)} navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} /></section></>;
+}
+function Contact() {
+  const [sent, setSent] = useState(false);
+  return <div className="contact-page"><div className="contact-top"><p className="eyebrow">LET’S TALK PLANTS</p><h1>We’d love to<br /><em>hear from you.</em></h1><p>Questions about a plant, a space, or a garden idea? We’re all ears.</p></div><div className="contact-layout"><div className="contact-details"><div><span className="detail-index">01 / VISIT</span><h2>Come say hello.</h2><p>Kathmandu, Nepal</p><p>Drop by and find something green to take home.</p></div><div><span className="detail-index">02 / GET IN TOUCH</span><h2>Let’s connect.</h2><a href="mailto:hello@paruhangnursery.com">hello@paruhangnursery.com <Icon name="north" size={17} /></a><p>We’ll get back to you as soon as we can.</p></div><div className="contact-small-art">✦ <span>Every garden starts with a conversation.</span></div></div><form className="contact-form" onSubmit={e => { e.preventDefault(); setSent(true); }}><div className="form-heading"><span>DROP US A NOTE</span><span>✦</span></div><div className="form-row"><label>Your name<input required name="name" placeholder="Your name" /></label><label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label></div><label>What can we help with?<select name="topic" defaultValue="Plant advice"><option>Plant advice</option><option>Order question</option><option>Garden project</option><option>Something else</option></select></label><label>Your message<textarea required name="message" rows="5" placeholder="Tell us a little about it..." /></label><button className="button button-dark" type="submit">Send message <Icon name="north" size={18} /></button>{sent && <p className="form-success" role="status">Thanks for your note! This is a design demo, so your message hasn’t been sent yet.</p>}</form></div></div>;
+}
+function Footer({ navigate }) {
+  return <footer className="footer"><div className="footer-top"><div><p className="eyebrow">NEW TO PLANTS? WE’RE HERE TO HELP</p><h2>Let’s grow <em>together.</em></h2><p>Tell us about your space and we’ll point you in the right direction.</p></div><Link page="contact" navigate={navigate} className="footer-cta">Get in touch <Icon name="north" size={19} /></Link></div><div className="footer-main"><div className="footer-brand"><img src={playfulWordmark} alt="Paruhang Nursery" /><p>Little moments of nature, made for the places we call home.</p></div><div className="footer-column"><h3>Explore</h3><Link page="home" navigate={navigate}>Home</Link><Link page="shop" navigate={navigate}>Shop plants</Link><Link page="contact" navigate={navigate}>Contact us</Link></div><div className="footer-column"><h3>Say hello</h3><a href="mailto:hello@paruhangnursery.com">hello@paruhangnursery.com</a><span>Kathmandu, Nepal</span><a href="https://www.facebook.com/profile.php?id=61597516530820" target="_blank" rel="noopener noreferrer">Facebook <Icon name="north" size={14} /></a></div><div className="footer-note"><span>✦</span><p>Rooted in care.<br />Growing with you.</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Paruhang Nursery · Design demo</span><span>Made with love for all things green.</span><a href="#top" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}>Back to top ↑</a></div></footer>;
+}
+function Bag({ open, close, cart, changeQty, navigate }) {
+  useEffect(() => { if (!open) return; const key = e => e.key === 'Escape' && close(); document.addEventListener('keydown', key); document.body.style.overflow = 'hidden'; return () => { document.removeEventListener('keydown', key); document.body.style.overflow = ''; }; }, [open, close]);
+  const items = Object.values(cart), total = items.reduce((sum, item) => sum + item.plant.price * item.qty, 0);
+  return <div className={open ? 'cart-shell open' : 'cart-shell'} aria-hidden={!open}><button className="cart-scrim" type="button" onClick={close} tabIndex={open ? 0 : -1} aria-label="Close bag" /><aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Your bag"><div className="cart-head"><div><p className="eyebrow">YOUR LITTLE GREEN HAUL</p><h2>Your bag</h2></div><button type="button" onClick={close} aria-label="Close bag"><Icon name="close" /></button></div>{items.length ? <><div className="cart-items">{items.map(({ plant, qty }) => <div className="cart-item" key={plant.id}><img src={plant.image} alt="" /><div><button className="cart-item-name" type="button" onClick={() => { close(); navigate('product', plant.id); }}>{plant.name}</button><span>{price(plant.price)}</span><div className="cart-qty"><button type="button" onClick={() => changeQty(plant.id, qty - 1)} aria-label={`Remove one ${plant.name}`}>−</button><span>{qty}</span><button type="button" onClick={() => changeQty(plant.id, qty + 1)} aria-label={`Add one ${plant.name}`}>+</button></div></div></div>)}</div><div className="cart-total"><div><span>Subtotal</span><strong>{price(total)}</strong></div><p>Checkout is coming soon in this design demo.</p><button className="button button-dark" type="button" onClick={close}>Keep exploring <Icon name="arrow" size={18} /></button></div></> : <div className="cart-empty"><span>✦</span><h3>A little empty here.</h3><p>Find a leafy friend to make this space feel alive.</p><button className="button button-dark" type="button" onClick={() => { close(); navigate('shop'); }}>Shop plants <Icon name="arrow" size={18} /></button></div>}</aside></div>;
+}
+export default function App() {
+  const [route, setRoute] = useState(routeFromUrl), [wishlist, setWishlist] = useState([]), [cart, setCart] = useState({}), [bagOpen, setBagOpen] = useState(false);
+  useEffect(() => { const fn = () => setRoute(routeFromUrl()); addEventListener('popstate', fn); return () => removeEventListener('popstate', fn); }, []);
+  const navigate = (page, id, anchor) => { history.pushState({}, '', href(page, id) + (anchor ? '#' + anchor : '')); setRoute({ page, id }); if (anchor) requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' }))); else scrollTo(0, 0); };
+  const toggleWish = id => setWishlist(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
+  const add = (plant, qty) => { setCart(current => ({ ...current, [plant.id]: { plant, qty: (current[plant.id]?.qty || 0) + qty } })); setBagOpen(true); };
+  const changeQty = (id, qty) => setCart(current => { const next = { ...current }; if (qty < 1) delete next[id]; else next[id] = { ...next[id], qty }; return next; });
+  const count = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+  const plant = plants.find(p => p.id === route.id) || plants[0];
+  return <div id="top"><Header page={route.page} navigate={navigate} count={count} openBag={() => setBagOpen(true)} /><main>{route.page === 'home' ? <Home navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} /> : route.page === 'shop' ? <Shop navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} /> : route.page === 'contact' ? <Contact /> : <Product plant={plant} navigate={navigate} wishlist={wishlist} toggleWish={toggleWish} add={add} />}</main><Footer navigate={navigate} /><Bag open={bagOpen} close={() => setBagOpen(false)} cart={cart} changeQty={changeQty} navigate={navigate} /></div>;
+}
